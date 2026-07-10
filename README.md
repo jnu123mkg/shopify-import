@@ -50,7 +50,7 @@ Update database credentials in .env:<br>
 
 DB_CONNECTION=mysql<br>
 DB_HOST=127.0.0.1<br>
-DB_PORT=3306<br>
+DB_PORT=3306  Your ports (in this env set 3308)<br>
 DB_DATABASE=shopify_import<br>
 DB_USERNAME=root<br>
 DB_PASSWORD=<br>
@@ -59,7 +59,7 @@ Add Shopify API configuration:<br>
 
 SHOPIFY_STORE_DOMAIN=your-store.myshopify.com<br>
 SHOPIFY_ACCESS_TOKEN=your-access-token<br>
-SHOPIFY_API_VERSION=2025-01<br>
+SHOPIFY_API_VERSION=2026-07<br>
 <h3>4. Database Setup</h3>
 
 Create database:<br>
@@ -82,6 +82,9 @@ Implementation Overview<br>
 Product Import Flow<br>
 User uploads CSV file.<br>
 <b>Find CSV Formate with data  public/shopify-products-csv.csv </b><br>
+https://github.com/jnu123mkg/shopify-import/tree/main/public/shopify-products-csv.csv <br>
+Database Sql file   public/shopify_import.sql
+https://github.com/jnu123mkg/shopify-import/tree/main/public/shopify_import.sql <br>
 System stores upload information.<br>
 CSV rows are processed.<br>
 Before creating a Shopify product, SKU availability is checked.<br>
