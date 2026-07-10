@@ -30,87 +30,88 @@ The application supports:
 
 ## 1. Clone Repository
 
-bash
-git clone https://github.com/your-username/shopify-import.git
+bash<br>
+git clone https://github.com/jnu123mkg/shopify-import.git<br>
 
-cd shopify-import
-2. Install Dependencies
-composer install
+<code>cd shopify-import</code><br>
+2. Install Dependencies<br>
+<code>composer install</code>
 <h3>3. Environment Configuration</h3>
 
-Copy .env.example:
+Copy .env.example:<br>
 
-cp .env.example .env
+cp .env.example .env<br>
 
-Generate application key:
+Generate application key:<br>
 
-php artisan key:generate
+<code>php artisan key:generate</code>
 
-Update database credentials in .env:
+Update database credentials in .env:<br>
 
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=shopify_import
-DB_USERNAME=root
-DB_PASSWORD=
+DB_CONNECTION=mysql<br>
+DB_HOST=127.0.0.1<br>
+DB_PORT=3306<br>
+DB_DATABASE=shopify_import<br>
+DB_USERNAME=root<br>
+DB_PASSWORD=<br>
 
-Add Shopify API configuration:
+Add Shopify API configuration:<br>
 
-SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
-SHOPIFY_ACCESS_TOKEN=your-access-token
-SHOPIFY_API_VERSION=2025-01
+SHOPIFY_STORE_DOMAIN=your-store.myshopify.com<br>
+SHOPIFY_ACCESS_TOKEN=your-access-token<br>
+SHOPIFY_API_VERSION=2025-01<br>
 <h3>4. Database Setup</h3>
 
-Create database:
+Create database:<br>
 
-shopify_import
+shopify_import<br>
 
-Run migrations:
+Run migrations:<br>
 
-php artisan migrate
+<code>php artisan migrate</code>
 <h3>5. Start Application</h3>
 
-Run Laravel server:
+Run Laravel server:<br>
 
-php artisan serve
+php artisan serve<br>
 
-Application will be available at:
+Application will be available at:<br>
 
-http://127.0.0.1:8000
-Implementation Overview
-Product Import Flow
-User uploads CSV file.
-System stores upload information.
-CSV rows are processed.
-Before creating a Shopify product, SKU availability is checked.
-If SKU exists:
-Existing Shopify product is updated.
-If SKU does not exist:
-New Shopify product is created.
-Import records are stored for tracking.
+http://127.0.0.1:8000<br>
+Implementation Overview<br>
+Product Import Flow<br>
+User uploads CSV file.<br>
+<b>Find CSV Formate with data  public/shopify-products-csv.csv </b><br>
+System stores upload information.<br>
+CSV rows are processed.<br>
+Before creating a Shopify product, SKU availability is checked.<br>
+If SKU exists:<br>
+Existing Shopify product is updated.<br>
+If SKU does not exist:<br>
+New Shopify product is created.<br>
+Import records are stored for tracking.<br>
 
 
 <h2>Design Decisions / Assumptions</h2>
 <h3>SKU Based Product Matching</h3>
 
-SKU is considered the unique identifier for products.
+SKU is considered the unique identifier for products.<br>
 
-Before creating a new Shopify product:
+Before creating a new Shopify product:<br>
 
-System searches Shopify product variants using SKU.
-Existing SKU returns update flow.
-New SKU returns create flow.
+System searches Shopify product variants using SKU.<br>
+Existing SKU returns update flow.<br>
+New SKU returns create flow.<br>
 <h3>Shopify API</h3>
 
 Shopify GraphQL Admin API is used instead of REST API because it provides better support for product mutations and querying.
 
 <h3>Error Handling</h3>
 
-All Shopify API errors and failed imports are logged.
+All Shopify API errors and failed imports are logged.<br>
 
-Failed records do not stop the complete import process.
+Failed records do not stop the complete import process.<br>
 
 <h3>Batch Processing</h3>
 
-CSV records are processed in chunks to handle large files efficiently.c
+CSV records are processed in chunks to handle large files efficiently.<br>
