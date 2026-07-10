@@ -95,6 +95,12 @@ New Shopify product is created.<br>
 Import records are stored for tracking.<br>
 
 
+###  Queue Worker 
+Jobs and Queues
+● Implementd Laravel queue system for background processing
+
+<code>php artisan queue:work</code>
+
 <h2>Design Decisions / Assumptions</h2>
 <h3>SKU Based Product Matching</h3>
 
