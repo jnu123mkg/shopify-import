@@ -101,6 +101,22 @@ Jobs and Queues
 
 <code>php artisan queue:work</code>
 
+<h2>Full laravel command use for run project</h2>
+
+<code>
+composer install<br>
+
+cp .env.example .env<br>
+
+php artisan key:generate<br>
+
+php artisan migrate<br>
+
+php artisan storage:link<br>
+
+php artisan serve<br>
+</code>
+
 <h2>Design Decisions / Assumptions</h2>
 <h3>SKU Based Product Matching</h3>
 
